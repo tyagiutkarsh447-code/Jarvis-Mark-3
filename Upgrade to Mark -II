@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#020811">
+<title>J.A.R.V.I.S. MARK II</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --cyan:#00d9ff;
+ --blue:#087bff;
+ --dark:#020811;
+ --panel:rgba(3,19,35,.88);
+ --line:rgba(0,217,255,.35);
+}
+body{
+ margin:0;background:
+ radial-gradient(ellipse at center,#09243b 0%,#020811 65%);
+ color:#a8edff;font-family:Arial,sans-serif;
+ min-height:100vh;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(
+ transparent 0px,transparent 3px,
+ rgba(0,190,255,.025) 4px
+ );
+ z-index:5;
+}
+.app{max-width:1100px;margin:auto;padding:16px}
+header{text-align:center;letter-spacing:5px}
+h1{
+ color:var(--cyan);font-size:clamp(27px,5vw,44px);
+ text-shadow:0 0 12px #008cff,0 0 30px #008cff;
+ margin:12px 0 5px;
+}
+.subtitle{font-size:10px;letter-spacing:4px;color:#4facc9}
+.topline{
+ display:flex;justify-content:space-between;gap:10px;
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ padding:10px 3px;margin-top:18px;
+ font-size:10px;letter-spacing:2px;color:#49dfff;
+}
+.main{
+ display:grid;grid-template-columns:1fr 1.5fr 1fr;
+ gap:13px;align-items:center;margin-top:20px;
+}
+.panel{
+ background:var(--panel);border:1px solid var(--line);
+ padding:15px;border-radius:5px;
+ box-shadow:0 0 16px rgba(0,153,255,.1);
+ position:relative;
+}
+.panel:before{
+ content:"";position:absolute;top:-1px;left:15px;
+ width:35px;height:2px;background:var(--cyan);
+ box-shadow:0 0 8px var(--cyan);
+}
+.heading{
+ font-size:10px;letter-spacing:2px;color:var(--cyan);
+ margin-bottom:16px;
+}
+.stat{margin:16px 0}
+.statlabel{font-size:10px;color:#649db5}
+.statvalue{font-size:13px;color:white;margin-top:5px}
+.bar{height:3px;background:#102e42;margin-top:8px}
+.bar span{
+ display:block;height:100%;width:75%;
+ background:var(--cyan);box-shadow:0 0 8px var(--cyan);
+}
+.corearea{
+ min-height:310px;display:flex;
+ align-items:center;justify-content:center;
+ position:relative;
+}
+.ring{
+ position:absolute;width:270px;height:270px;
+ border-radius:50%;border:1px solid rgba(0,217,255,.45);
+ box-shadow:0 0 20px rgba(0,150,255,.12);
+}
+.ring.one{border-style:dashed;animation:spin 18s linear infinite}
+.ring.two{
+ width:225px;height:225px;border-width:3px;
+ border-top-color:transparent;border-bottom-color:transparent;
+ animation:spin 8s linear infinite reverse;
+}
+.ring.three{
+ width:180px;height:180px;
+ border:2px dotted #00aaff;
+ animation:spin 12s linear infinite;
+}
+.core{
+ width:110px;height:110px;border-radius:50%;
+ background:radial-gradient(circle,#fff 0%,#6df4ff 12%,
+ #009cff 38%,#063b78 65%,#020811 75%);
+ box-shadow:0 0 25px #00aaff,0 0 65px #007bff,
+ inset 0 0 18px white;
+ animation:glow 2s infinite alternate;
+ z-index:2;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{
+ from{filter:brightness(.8)}
+ to{filter:brightness(1.5)}
+}
+.corelabel{
+ position:absolute;bottom:0;font-size:10px;
+ letter-spacing:3px;color:var(--cyan);
+}
+.clock{font-size:25px;color:white;text-align:center}
+.date{text-align:center;font-size:11px;color:#68bcd7;margin-top:7px}
+.chatpanel{margin-top:20px}
+.chat{
+ height:230px;overflow:auto;display:flex;
+ flex-direction:column;gap:10px;padding:10px 0;
+}
+.msg{max-width:90%;padding:11px;border-radius:4px;
+ font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.jarvis{align-self:flex-start;background:#092b43;border-left:2px solid var(--cyan)}
+.user{align-self:flex-end;background:#06456a;border-right:2px solid #55dfff;color:white}
+.controls{display:flex;gap:8px;margin-top:10px}
+input,select{
+ background:#020b16;color:white;border:1px solid #17617d;
+ padding:12px;border-radius:3px;font-size:13px;
+ min-width:0;
+}
+input{flex:1}
+button{
+ background:#075b80;border:1px solid #00a9db;
+ color:white;padding:11px 14px;border-radius:3px;
+ cursor:pointer;font-size:11px;letter-spacing:1px;
+}
+button:active{background:#00a6d8}
+.voicepanel{margin-top:15px}
+.voicepanel select{width:100%}
+.footer{
+ text-align:center;font-size:9px;letter-spacing:3px;
+ color:#387e99;padding:24px 0;
+}
+@media(max-width:650px){
+ .main{grid-template-columns:1fr 1fr}
+ .corearea{grid-column:1/-1;grid-row:1;min-height:290px}
+ .main .panel{min-width:0}
+ .topline{font-size:8px;letter-spacing:1px}
+ .controls{flex-wrap:wrap}
+ .controls input{flex-basis:100%}
+ .ring{width:245px;height:245px}
+ .ring.two{width:205px;height:205px}
+ .ring.three{width:165px;height:165px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+<h1>J.A.R.V.I.S.</h1>
+<div class="subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+</header>
+
+<div class="topline">
+<span>MARK II</span>
+<span id="status">● SYSTEM ONLINE</span>
+<span>STARK INDUSTRIES</span>
+</div>
+
+<div class="main">
+
+<div class="panel">
+<div class="heading">SYSTEM ANALYTICS</div>
+<div class="stat">
+<div class="statlabel">CORE STATUS</div>
+<div class="statvalue">OPERATIONAL</div>
+<div class="bar"><span></span></div>
+</div>
+<div class="stat">
+<div class="statlabel">INTERFACE</div>
+<div class="statvalue">CONNECTED</div>
+<div class="bar"><span style="width:90%"></span></div>
+</div>
+<div class="stat">
+<div class="statlabel">VOICE ENGINE</div>
+<div class="statvalue" id="voiceState">READY</div>
+<div class="bar"><span style="width:85%"></span></div>
+</div>
+</div>
+
+<div class="corearea">
+<div class="ring one"></div>
+<div class="ring two"></div>
+<div class="ring three"></div>
+<div class="core"></div>
+<div class="corelabel">ARC REACTOR // MK II</div>
+</div>
+
+<div class="panel">
+<div class="heading">ENVIRONMENT</div>
+<div class="stat">
+<div class="statlabel">LOCAL TIME</div>
+<div class="statvalue" id="clock">00:00:00</div>
+</div>
+<div class="stat">
+<div class="statlabel">DATE</div>
+<div class="statvalue" id="date">Loading...</div>
+</div>
+<div class="stat">
+<div class="statlabel">NETWORK</div>
+<div class="statvalue" id="network">CHECKING...</div>
+</div>
+<div class="stat">
+<div class="statlabel">PLATFORM</div>
+<div class="statvalue">ANDROID / WEB</div>
+</div>
+</div>
+
+</div>
+
+<div class="panel voicepanel">
+<div class="heading">VOICE CONFIGURATION</div>
+<select id="voiceSelect"></select>
+<div class="controls">
+<button onclick="testVoice()">TEST VOICE</button>
+<button onclick="saveVoice()">SAVE VOICE</button>
+<button onclick="toggleVoice()" id="voiceToggle">VOICE ON</button>
+</div>
+</div>
+
+<div class="panel chatpanel">
+<div class="heading">J.A.R.V.I.S. COMMUNICATION TERMINAL</div>
+<div class="chat" id="chat"></div>
+<div class="controls">
+<input id="command" placeholder="Awaiting your command, Sir...">
+<button onclick="sendCommand()">SEND</button>
+<button onclick="listen()">MIC</button>
+</div>
+</div>
+
+<div class="footer">
+J.A.R.V.I.S. MARK II // STARK INDUSTRIES
+</div>
+
+</div>
+
+<script>
+const chat=document.getElementById("chat");
+const input=document.getElementById("command");
+const voiceSelect=document.getElementById("voiceSelect");
+const HISTORY="jarvis_hud_history";
+const VOICE="jarvis_hud_voice";
+
+let voices=[];
+let voiceOn=localStorage.getItem("jarvis_voice_on")!=="false";
+
+function clockUpdate(){
+ const n=new Date();
+ document.getElementById("clock").textContent=n.toLocaleTimeString("en-IN");
+ document.getElementById("date").textContent=n.toLocaleDateString("en-IN");
+}
+clockUpdate();
+setInterval(clockUpdate,1000);
+
+function networkUpdate(){
+ document.getElementById("network").textContent=
+ navigator.onLine?"CONNECTED":"OFFLINE";
+}
+networkUpdate();
+window.addEventListener("online",networkUpdate);
+window.addEventListener("offline",networkUpdate);
+
+function historyGet(){
+ try{return JSON.parse(localStorage.getItem(HISTORY)||"[]")}
+ catch{return []}
+}
+function message(text,type,save=true){
+ const d=document.createElement("div");
+ d.className="msg "+type;
+ d.textContent=text;
+ chat.appendChild(d);
+ chat.scrollTop=chat.scrollHeight;
+ if(save){
+  const h=historyGet();
+  h.push({text,type});
+  localStorage.setItem(HISTORY,JSON.stringify(h.slice(-80)));
+ }
+}
+function reply(text){
+ message(text,"jarvis");
+ speak(text);
+}
+function selectedVoice(){
+ return voices.find(v=>v.name===voiceSelect.value)||null;
+}
+function loadVoices(){
+ if(!("speechSynthesis" in window))return;
+ voices=speechSynthesis.getVoices();
+ if(!voices.length)return;
+ const saved=localStorage.getItem(VOICE);
+ const sorted=[...voices].sort((a,b)=>
+  (a.lang.toLowerCase()==="en-gb"?0:1)-
+  (b.lang.toLowerCase()==="en-gb"?0:1)
+ );
+ voiceSelect.innerHTML="";
+ sorted.forEach(v=>{
+  const o=document.createElement("option");
+  o.value=v.name;
+  o.textContent=v.name+" ("+v.lang+")";
+  voiceSelect.appendChild(o);
+ });
+ const preferred=sorted.find(v=>v.name===saved)||
+ sorted.find(v=>v.lang.toLowerCase()==="en-gb")||sorted[0];
+ if(preferred)voiceSelect.value=preferred.name;
+}
+if("speechSynthesis" in window){
+ loadVoices();
+ speechSynthesis.onvoiceschanged=loadVoices;
+}
+function speak(text){
+ if(!voiceOn||!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ const v=selectedVoice();
+ if(v){u.voice=v;u.lang=v.lang}
+ else{u.lang="en-GB"}
+ u.rate=.91;
+ u.pitch=.82;
+ speechSynthesis.speak(u);
+}
+function testVoice(){
+ speak("Good day, Sir. J.A.R.V.I.S. systems are operational.");
+}
+function saveVoice(){
+ const v=selectedVoice();
+ if(!v)return;
+ localStorage.setItem(VOICE,v.name);
+ speak("Voice preference saved, Sir.");
+}
+function toggleVoice(){
+ voiceOn=!voiceOn;
+ localStorage.setItem("jarvis_voice_on",String(voiceOn));
+ document.getElementById("voiceToggle").textContent=voiceOn?"VOICE ON":"VOICE OFF";
+ if(!voiceOn)speechSynthesis.cancel();
+ else speak("Voice system online, Sir.");
+}
+function searchGoogle(q){
+ window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank");
+}
+function youtube(q){
+ window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(q||"music"),"_blank");
+}
+function sendCommand(){
+ const original=input.value.trim();
+ if(!original)return;
+ input.value="";
+ message(original,"user");
+ const c=original.toLowerCase();
+
+ if(/\b(hello|hi|hey)\b/.test(c)){
+  reply("Good day, Sir. How may I assist you?");
+ }
+ else if(c.includes("time")){
+  reply("The time is "+new Date().toLocaleTimeString()+", Sir.");
+ }
+ else if(c.includes("date")||c.includes("day")){
+  reply("Today is "+new Date().toDateString()+", Sir.");
+ }
+ else if(c.includes("play")||c.includes("youtube")){
+  const q=original.replace(/play|youtube|music|song/gi,"").trim();
+  reply("Opening YouTube, Sir.");
+  youtube(q);
+ }
+ else if(c.startsWith("search")||c.startsWith("google")){
+  const q=original.replace(/^(search for|search|google)/i,"").trim();
+  reply("Searching the internet, Sir.");
+  searchGoogle(q);
+ }
+ else if(c.includes("calendar")){
+  reply("Opening Google Calendar, Sir.");
+  window.open("https://calendar.google.com/calendar/u/0/r","_blank");
+ }
+ else if(c.includes("alarm")){
+  reply("Opening the Android alarm screen, Sir.");
+  location.href="intent:#Intent;action=android.intent.action.SHOW_ALARMS;end";
+ }
+ else if(c.includes("who are you")){
+  reply("I am J.A.R.V.I.S., your personal assistant, Sir.");
+ }
+ else if(c.includes("help")){
+  reply("I can tell the time and date, search Google, open YouTube, Calendar and the alarm screen, Sir.");
+ }
+ else{
+  reply("Command received, Sir. General AI answers require an AI backend connection.");
+ }
+}
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendCommand();
+});
+function listen(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){reply("Voice recognition is not supported in this browser, Sir.");return}
+ const r=new SR();
+ r.lang="en-IN";
+ r.onstart=()=>document.getElementById("status").textContent="● LISTENING";
+ r.onend=()=>document.getElementById("status").textContent="● SYSTEM ONLINE";
+ r.onresult=e=>{
+  input.value=e.results[0][0].transcript;
+  sendCommand();
+ };
+ r.onerror=()=>document.getElementById("status").textContent="● SYSTEM ONLINE";
+ r.start();
+}
+function loadChat(){
+ const h=historyGet();
+ if(!h.length){
+  message("Good day, Sir. J.A.R.V.I.S. Mark II is online. At your service.","jarvis");
+ }else{
+  h.forEach(x=>message(x.text,x.type,false));
+ }
+}
+loadChat();
+document.getElementById("voiceToggle").textContent=voiceOn?"VOICE ON":"VOICE OFF";
+</script>
+</body>
+</html>
