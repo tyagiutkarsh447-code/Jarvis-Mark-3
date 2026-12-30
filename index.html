@@ -5,117 +5,74 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#030914">
-<title>J.A.R.V.I.S. | Stark Interface</title>
+<title>J.A.R.V.I.S. | MARK 3</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
  background:#030914;color:#63dcff;
- font-family:Arial,sans-serif;
- min-height:100vh;overflow-x:hidden;
- background-image:
- radial-gradient(ellipse at center,#0b2840 0%,#030914 65%);
-}
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- background:repeating-linear-gradient(
- transparent 0px,transparent 3px,
- #42cfff08 4px,#42cfff08 5px);
- z-index:5;
+ font-family:Arial,sans-serif;min-height:100vh;
+ background-image:radial-gradient(ellipse at center,#0b2840,#030914 70%);
 }
 header{
- display:flex;justify-content:space-between;
- align-items:center;padding:17px 5%;
- border-bottom:1px solid #14516b;
- background:#061321cc;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:17px 5%;border-bottom:1px solid #14516b;
+ background:#061321;
 }
-.logo{font-size:23px;font-weight:bold;letter-spacing:3px}
+.logo{font-size:22px;font-weight:bold;letter-spacing:3px}
 .logo span{color:white}
 .status{font-size:10px;color:#50ffb1;letter-spacing:2px}
-main{max-width:1100px;margin:auto;padding:22px 16px}
-.heading{text-align:center;letter-spacing:4px;font-size:12px}
-.reactor-wrap{
- display:flex;justify-content:center;
- align-items:center;margin:22px auto;
-}
+main{max-width:950px;margin:auto;padding:22px 16px}
+.heading{text-align:center;letter-spacing:3px;font-size:11px}
+.reactor-wrap{display:flex;justify-content:center;margin:25px auto}
 .reactor{
- width:235px;height:235px;border-radius:50%;
- display:grid;place-items:center;position:relative;
- border:2px solid #087ba6;
- box-shadow:0 0 20px #00cfff55,0 0 60px #00cfff22,
- inset 0 0 35px #00cfff44;
+ width:210px;height:210px;border-radius:50%;display:grid;
+ place-items:center;border:2px solid #087ba6;position:relative;
+ box-shadow:0 0 25px #00cfff55,inset 0 0 35px #00cfff44;
 }
 .reactor:before,.reactor:after{
- content:"";position:absolute;border-radius:50%;
- border:2px dashed #35cfff;
- inset:12px;animation:rotate 12s linear infinite;
+ content:"";position:absolute;inset:12px;border-radius:50%;
+ border:2px dashed #35cfff;animation:rotate 12s linear infinite;
 }
-.reactor:after{
- inset:29px;border-style:solid;
- border-color:#198bb7 transparent #198bb7 transparent;
- animation-direction:reverse;animation-duration:5s;
-}
+.reactor:after{inset:28px;border-style:solid;animation-direction:reverse}
 .core{
- width:125px;height:125px;border-radius:50%;
- background:radial-gradient(circle,#fff 0%,#72eaff 12%,
- #078ac2 42%,#06233c 75%);
- box-shadow:0 0 25px #38dfff,0 0 65px #0099ff;
- animation:pulse 2s infinite alternate;
- display:grid;place-items:center;color:#001526;
- font-weight:900;font-size:25px;z-index:2;
+ width:110px;height:110px;border-radius:50%;
+ background:radial-gradient(circle,#fff,#72eaff 20%,#078ac2 55%,#06233c);
+ box-shadow:0 0 35px #38dfff;animation:pulse 2s infinite alternate;
 }
 @keyframes rotate{to{transform:rotate(360deg)}}
-@keyframes pulse{to{box-shadow:0 0 40px #38dfff,0 0 85px #0099ff}}
-.core-name{text-align:center;font-size:24px;letter-spacing:6px}
-.sub{text-align:center;font-size:10px;letter-spacing:3px;margin-top:7px;color:#74aabc}
-.cards{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;margin:25px 0;
-}
-.card{
+@keyframes pulse{to{box-shadow:0 0 65px #0099ff}}
+.core-name{text-align:center;font-size:25px;letter-spacing:6px}
+.sub{text-align:center;font-size:10px;letter-spacing:3px;margin-top:8px;color:#74aabc}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0}
+.card,.section{
  border:1px solid #14516b;background:#071a2b;
- padding:17px;border-radius:8px;
- box-shadow:inset 0 0 15px #0c567522;
+ padding:16px;border-radius:8px;margin-bottom:13px;
 }
 .card small{font-size:10px;letter-spacing:2px;color:#78aabc}
-.card h2{font-size:22px;margin-top:10px;color:#e0faff}
-.line{height:3px;background:#12364b;margin-top:12px}
-.line span{display:block;height:100%;background:#31d8ff;width:75%;box-shadow:0 0 8px #31d8ff}
-.section{
- border:1px solid #14516b;
- background:#071625;padding:18px;margin:14px 0;
- border-radius:8px;
+.card h2{font-size:20px;margin-top:10px;color:#e0faff}
+.section-title{font-size:11px;letter-spacing:3px;margin-bottom:14px}
+.console{display:flex;gap:8px}
+input,select,textarea{
+ min-width:0;width:100%;background:#020b15;
+ border:1px solid #17617c;padding:13px;color:white;
+ border-radius:5px;outline:none;margin-bottom:9px;
 }
-.section-title{font-size:11px;letter-spacing:3px;margin-bottom:15px}
-.console{
- display:flex;gap:8px;
-}
-input{
- min-width:0;flex:1;background:#020b15;
- border:1px solid #17617c;padding:13px;
- color:#fff;border-radius:5px;outline:none;
-}
+.console input{flex:1;margin:0}
 button{
  background:#06344b;border:1px solid #29c9ff;
- color:#7ce6ff;padding:12px 15px;
- cursor:pointer;border-radius:5px;font-weight:bold;
+ color:#7ce6ff;padding:12px;cursor:pointer;
+ border-radius:5px;font-weight:bold;
 }
 button:active{background:#0c6685}
-.voice{margin-top:12px;width:100%}
-.modules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.modules button{font-size:11px;padding:15px 5px}
-.output{
- color:#a8eaff;font-size:13px;
- line-height:1.8;min-height:55px;
- white-space:pre-wrap;
-}
-footer{text-align:center;color:#397b93;font-size:9px;
- letter-spacing:2px;padding:20px}
+.voice{width:100%;margin-top:10px}
+.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.output{color:#a8eaff;font-size:13px;line-height:1.8;min-height:55px;white-space:pre-wrap}
+.memory-item{border-bottom:1px solid #14516b;padding:10px 0;font-size:13px}
+footer{text-align:center;color:#397b93;font-size:9px;letter-spacing:2px;padding:20px}
 @media(max-width:600px){
  .cards{grid-template-columns:1fr 1fr}
- .modules{grid-template-columns:1fr 1fr}
- .reactor{width:205px;height:205px}
- .core{width:110px;height:110px}
+ .reactor{width:190px;height:190px}
  .console{flex-wrap:wrap}
  .console button{width:100%}
 }
@@ -123,47 +80,31 @@ footer{text-align:center;color:#397b93;font-size:9px;
 </head>
 
 <body>
-
 <header>
- <div class="logo">J.A.R.V.I.S.<span> / MK-I</span></div>
+ <div class="logo">J.A.R.V.I.S.<span> / MK-III</span></div>
  <div class="status">● SYSTEM ONLINE</div>
 </header>
 
 <main>
-
  <div class="heading">STARK INDUSTRIES • NEURAL COMMAND INTERFACE</div>
 
  <div class="reactor-wrap">
-  <div class="reactor">
-   <div class="core">J</div>
-  </div>
+  <div class="reactor"><div class="core"></div></div>
  </div>
 
  <div class="core-name">J.A.R.V.I.S.</div>
  <div class="sub">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
 
  <div class="cards">
-  <div class="card">
-   <small>PROCESSOR</small>
-   <h2 id="cpu">24%</h2>
-   <div class="line"><span id="cpuBar"></span></div>
-  </div>
-  <div class="card">
-   <small>CORE STATUS</small>
-   <h2>ACTIVE</h2>
-   <div class="line"><span></span></div>
-  </div>
-  <div class="card">
-   <small>LOCAL TIME</small>
-   <h2 id="clock">00:00:00</h2>
-   <div class="line"><span style="width:90%"></span></div>
-  </div>
+  <div class="card"><small>PROCESSOR</small><h2 id="cpu">ONLINE</h2></div>
+  <div class="card"><small>CORE STATUS</small><h2>ACTIVE</h2></div>
+  <div class="card"><small>LOCAL TIME</small><h2 id="clock">00:00</h2></div>
  </div>
 
  <div class="section">
   <div class="section-title">◈ COMMAND TERMINAL</div>
   <div class="console">
-   <input id="command" placeholder="Enter your command, Commander...">
+   <input id="command" placeholder="Enter your command, Sir...">
    <button onclick="execute()">EXECUTE ↗</button>
   </div>
   <button class="voice" onclick="listen()">🎙 ACTIVATE VOICE INPUT</button>
@@ -172,9 +113,30 @@ footer{text-align:center;color:#397b93;font-size:9px;
  <div class="section">
   <div class="section-title">◈ JARVIS RESPONSE</div>
   <div class="output" id="response">
-   Systems operational, Sir.
-   Awaiting your instructions...
+   Good day, Sir. All systems are operational.
+   Awaiting your instructions.
   </div>
+ </div>
+
+ <div class="section">
+  <div class="section-title">◈ VOICE STUDIO</div>
+  <select id="voiceSelect">
+   <option>Loading available voices...</option>
+  </select>
+  <button onclick="testVoice()">▶ TEST JARVIS VOICE</button>
+  <p style="font-size:11px;color:#78aabc;margin-top:12px">
+   Preferred profile: Deep British Male • Calm • Sophisticated
+  </p>
+ </div>
+
+ <div class="section">
+  <div class="section-title">◈ PERSONAL MEMORY BANK</div>
+  <input id="memoryInput" placeholder="What should I remember, Sir?">
+  <button onclick="saveMemory()">SAVE MEMORY</button>
+  <div id="memoryList" style="margin-top:12px"></div>
+  <button onclick="clearMemory()" style="margin-top:12px;border-color:#ff7777;color:#ffaaaa">
+   CLEAR ALL MEMORIES
+  </button>
  </div>
 
  <div class="section">
@@ -186,24 +148,53 @@ footer{text-align:center;color:#397b93;font-size:9px;
    <button onclick="module('DIAGNOSTICS')">⚙ DIAGNOSTICS</button>
   </div>
  </div>
-
 </main>
 
-<footer>
- STARK TECHNOLOGY • J.A.R.V.I.S. MARK I • AUTHORIZED COMMANDER
-</footer>
+<footer>STARK TECHNOLOGY • J.A.R.V.I.S. MARK III • AUTHORIZED USER: SIR</footer>
 
 <script>
 const response=document.getElementById("response");
+let availableVoices=[];
+
+function loadVoices(){
+ availableVoices=speechSynthesis.getVoices();
+ const select=document.getElementById("voiceSelect");
+ select.innerHTML="";
+
+ if(!availableVoices.length){
+  select.innerHTML='<option>Device voices unavailable</option>';
+  return;
+ }
+
+ let preferred=availableVoices.findIndex(v=>
+  v.lang==="en-GB" && /male|daniel|george|arthur/i.test(v.name)
+ );
+ if(preferred<0) preferred=availableVoices.findIndex(v=>v.lang==="en-GB");
+ if(preferred<0) preferred=availableVoices.findIndex(v=>v.lang.startsWith("en"));
+
+ availableVoices.forEach((v,i)=>{
+  const option=document.createElement("option");
+  option.value=i;
+  option.textContent=v.name+" ("+v.lang+")";
+  select.appendChild(option);
+ });
+ if(preferred>=0)select.value=preferred;
+}
+if("speechSynthesis" in window){
+ loadVoices();
+ speechSynthesis.onvoiceschanged=loadVoices;
+}
 
 function speak(text){
- if("speechSynthesis" in window){
-  speechSynthesis.cancel();
-  let msg=new SpeechSynthesisUtterance(text);
-  msg.lang="en-IN";
-  msg.rate=0.95;
-  speechSynthesis.speak(msg);
- }
+ if(!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const msg=new SpeechSynthesisUtterance(text);
+ const index=Number(document.getElementById("voiceSelect").value);
+ if(availableVoices[index])msg.voice=availableVoices[index];
+ msg.lang="en-GB";
+ msg.rate=0.88;
+ msg.pitch=0.85;
+ speechSynthesis.speak(msg);
 }
 
 function reply(text){
@@ -211,87 +202,128 @@ function reply(text){
  speak(text);
 }
 
-function execute(){
- let cmd=document.getElementById("command").value.trim();
- if(!cmd)return;
- let c=cmd.toLowerCase();
-
- if(c.includes("hello")||c.includes("hi")){
-  reply("Hello Commander. All systems are operational.");
- }
- else if(c.includes("time")){
-  reply("The current time is "+new Date().toLocaleTimeString());
- }
- else if(c.includes("date")){
-  reply("Today's date is "+new Date().toDateString());
- }
- else if(c.includes("status")){
-  reply("All interface modules are online. Awaiting further instructions.");
- }
- else if(c.includes("who are you")){
-  reply("I am JARVIS, your personal AI interface, Sir.");
- }
- else if(c.includes("open google")){
-  reply("Opening Google.");
-  window.open("https://www.google.com","_blank");
- }
- else if(c.includes("open youtube")){
-  reply("Opening YouTube.");
-  window.open("https://www.youtube.com","_blank");
- }
- else if(c.includes("shutdown")){
-  reply("I cannot shut down your Android device, Sir. Interface remains operational.");
- }
- else{
-  reply("Command received. A real AI connection is required to process this request intelligently.");
- }
-
- document.getElementById("command").value="";
+function testVoice(){
+ speak("Good evening, Sir. JARVIS systems are online. How may I assist you today?");
 }
 
+function execute(){
+ const field=document.getElementById("command");
+ const cmd=field.value.trim().toLowerCase();
+ if(!cmd)return;
+
+ if(cmd.includes("hello")||cmd.includes("hi"))
+  reply("Good day, Sir. It is a pleasure to assist you.");
+ else if(cmd.includes("time"))
+  reply("The current time is "+new Date().toLocaleTimeString());
+ else if(cmd.includes("date"))
+  reply("Today's date is "+new Date().toDateString());
+ else if(cmd.includes("status"))
+  reply("All interface modules are operational, Sir.");
+ else if(cmd.includes("who are you"))
+  reply("I am JARVIS, your personal assistant interface, Sir.");
+ else if(cmd.includes("open google")){
+  reply("Opening Google, Sir.");
+  window.open("https://google.com","_blank");
+ }
+ else if(cmd.includes("open youtube")){
+  reply("Opening YouTube, Sir.");
+  window.open("https://youtube.com","_blank");
+ }
+ else if(cmd.includes("my memories")||cmd.includes("what do you remember"))
+  showMemory();
+ else if(cmd.includes("shutdown"))
+  reply("I cannot shut down your Android device, Sir.");
+ else
+  reply("I have received your command, Sir. Advanced AI connectivity is not yet configured.");
+
+ field.value="";
+}
 document.getElementById("command").addEventListener("keydown",e=>{
  if(e.key==="Enter")execute();
 });
 
 function module(name){
- reply(name+" module selected. Interface ready.");
+ reply(name+" module selected. Systems ready, Sir.");
 }
 
 function listen(){
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SpeechRecognition){
-  reply("Voice recognition is not supported in this browser. Please use a supported browser.");
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){
+  reply("Voice recognition is not supported in this browser, Sir.");
   return;
  }
- const recognition=new SpeechRecognition();
+ const recognition=new Recognition();
  recognition.lang="en-IN";
- recognition.interimResults=false;
- recognition.onstart=()=>{
-  response.textContent="JARVIS: Listening, Commander...";
- };
+ recognition.onstart=()=>response.textContent="Listening, Sir...";
  recognition.onresult=e=>{
   document.getElementById("command").value=e.results[0][0].transcript;
   execute();
  };
- recognition.onerror=()=>{
-  response.textContent="Microphone unavailable or permission denied.";
- };
+ recognition.onerror=()=>response.textContent="Microphone unavailable or permission denied.";
  recognition.start();
 }
 
+// Local memory storage
+function getMemories(){
+ try{return JSON.parse(localStorage.getItem("jarvisMemories")||"[]")}
+ catch(e){return []}
+}
+function saveMemory(){
+ const input=document.getElementById("memoryInput");
+ const value=input.value.trim();
+ if(!value)return;
+ const memories=getMemories();
+ memories.push({text:value,date:new Date().toLocaleDateString()});
+ localStorage.setItem("jarvisMemories",JSON.stringify(memories));
+ input.value="";
+ renderMemories();
+ reply("Memory saved successfully, Sir.");
+}
+function renderMemories(){
+ const list=document.getElementById("memoryList");
+ const memories=getMemories();
+ list.innerHTML="";
+ if(!memories.length){
+  list.textContent="No memories stored yet, Sir.";
+  return;
+ }
+ memories.forEach((m,i)=>{
+  const item=document.createElement("div");
+  item.className="memory-item";
+  const text=document.createElement("span");
+  text.textContent=m.text+" — "+m.date;
+  const del=document.createElement("button");
+  del.textContent="DELETE";
+  del.style.marginLeft="8px";
+  del.onclick=()=>deleteMemory(i);
+  item.append(text,del);
+  list.appendChild(item);
+ });
+}
+function deleteMemory(index){
+ const memories=getMemories();
+ memories.splice(index,1);
+ localStorage.setItem("jarvisMemories",JSON.stringify(memories));
+ renderMemories();
+}
+function clearMemory(){
+ if(!confirm("Sir, are you sure you want to delete all stored memories?"))return;
+ localStorage.removeItem("jarvisMemories");
+ renderMemories();
+ reply("All local memories have been cleared, Sir.");
+}
+function showMemory(){
+ const memories=getMemories();
+ if(!memories.length){reply("I have no saved memories yet, Sir.");return;}
+ reply("You have "+memories.length+" saved memories, Sir. Please see the Memory Bank on screen.");
+}
+
 function updateClock(){
- document.getElementById("clock").textContent=
- new Date().toLocaleTimeString("en-GB");
+ document.getElementById("clock").textContent=new Date().toLocaleTimeString("en-GB");
 }
 setInterval(updateClock,1000);
 updateClock();
-
-setInterval(()=>{
- let n=Math.floor(Math.random()*40)+15;
- document.getElementById("cpu").textContent=n+"%";
- document.getElementById("cpuBar").style.width=n+"%";
-},2500);
+renderMemories();
 </script>
-
 </body>
 </html>
